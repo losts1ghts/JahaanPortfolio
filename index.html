@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101323">
+  <meta name="description" content="Jahaan Dhamecha — Computer Science & Engineering • Philomath">
+  <title>Jahaan Dhamecha — Philomath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --pink: #ffd3e8;
+      --white: #fff;
+      --glass: rgba(10, 12, 24, .48);
+    }
+    * { box-sizing: border-box; }
+    html, body { width:100%; min-height:100%; margin:0; }
+    body {
+      min-height:100vh; min-height:100svh; overflow:hidden;
+      color:var(--white);
+      font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
+      letter-spacing:-.025em; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      background:#101323;
+    }
+    .scene {
+      position:fixed; inset:-18px; z-index:0; overflow:hidden;
+      background-image:linear-gradient(180deg,rgba(4,6,18,.36),rgba(4,5,14,.27) 42%,rgba(4,5,14,.44)),url("background.jpg");
+      background-size:cover, 108% 108%; background-position:center, calc(50% + var(--drift,0px)) center;
+      transform:translate3d(var(--px,0px),var(--py,0px),0) scale(var(--breath,1.04));
+      will-change:transform;
+    }
+    .scene video {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+      filter:brightness(.61) saturate(.82) contrast(1.03);
+    }
+    .scene::after {
+      content:""; position:absolute; inset:0;
+      background:radial-gradient(ellipse at 50% 48%, rgba(4,5,15,.06) 20%, rgba(4,5,15,.2) 68%, rgba(3,4,12,.64) 130%);
+      pointer-events:none;
+    }
+    canvas { position:fixed; inset:0; width:100%; height:100%; }
+    #fireworks { z-index:1; pointer-events:none; }
+    #petals { z-index:3; pointer-events:none; }
+    main {
+      position:relative; z-index:2; min-height:100vh; min-height:100svh;
+      display:grid; place-items:center; padding:30px 22px;
+    }
+    .card {
+      width:min(620px, 100%); padding:clamp(34px,5vw,52px) clamp(24px,5vw,54px);
+      text-align:center; border:1px solid rgba(255,255,255,.15);
+      border-radius:22px; background:linear-gradient(145deg,rgba(14,13,25,.72),rgba(8,10,21,.68));
+      -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+      box-shadow:0 24px 90px rgba(3,4,17,.42), 0 0 55px rgba(255,112,190,.045), inset 0 1px rgba(255,255,255,.1);
+      opacity:0; transform:translateY(12px) scale(.95);
+      animation:card-in 1s cubic-bezier(.2,.75,.25,1) .08s forwards;
+    }
+    h1 {
+      margin:0; color:#fff; font-size:clamp(2.15rem,6vw,4.15rem); line-height:1.08;
+      font-weight:300; letter-spacing:-.075em;
+      text-shadow:0 2px 24px rgba(255,255,255,.2);
+      opacity:0; filter:blur(12px); transform:translateY(16px);
+      animation:title-in .9s cubic-bezier(.2,.7,.2,1) .48s forwards;
+    }
+    .subtitle {
+      margin:16px 0 0; color:rgba(255,241,247,.86);
+      font-size:clamp(.95rem,2vw,1.12rem); line-height:1.55; font-weight:300;
+      letter-spacing:.005em; opacity:0; transform:translateY(10px);
+      animation:fade-up .7s ease .92s forwards;
+    }
+    .links {
+      display:flex; align-items:center; justify-content:center;
+      gap:clamp(23px,4vw,38px); margin-top:clamp(29px,4vw,38px);
+    }
+    .link-wrap { position:relative; opacity:0; transform:translateY(10px) scale(.92); animation:fade-up .55s ease forwards; }
+    .link-wrap:nth-child(1) { animation-delay:1.18s; }
+    .link-wrap:nth-child(2) { animation-delay:1.31s; }
+    .link-wrap:nth-child(3) { animation-delay:1.44s; }
+    .link-wrap:nth-child(4) { animation-delay:1.57s; }
+    .icon-link {
+      position:relative; display:grid; place-items:center; width:46px; height:46px;
+      color:#fff; border-radius:14px; outline:none;
+      transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(var(--ms,1));
+      transition:transform .22s cubic-bezier(.2,.8,.2,1), filter .25s ease, background .25s ease;
+    }
+    .icon-link:hover, .icon-link:focus-visible {
+      --ms:1.15; background:rgba(255,255,255,.075);
+      filter:drop-shadow(0 0 10px rgba(255,182,225,.85));
+    }
+    .icon-link:focus-visible { outline:1px solid rgba(255,255,255,.65); outline-offset:4px; }
+    .icon-link svg { width:33px; height:33px; display:block; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .icon-link .solid { fill:currentColor; stroke:none; }
+    .tooltip {
+      pointer-events:none; position:absolute; z-index:5; left:50%; bottom:calc(100% + 13px);
+      width:max-content; max-width:240px; padding:8px 11px; border-radius:8px;
+      background:rgba(14,14,25,.88); border:1px solid rgba(255,255,255,.15);
+      box-shadow:0 8px 25px rgba(0,0,0,.2); color:#fff; font-size:12px; letter-spacing:0;
+      opacity:0; transform:translate(-50%,5px); transition:opacity .18s ease,transform .18s ease;
+      -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    }
+    .tooltip::after {
+      content:""; position:absolute; width:7px; height:7px; bottom:-4px; left:calc(50% - 4px);
+      border-right:1px solid rgba(255,255,255,.15); border-bottom:1px solid rgba(255,255,255,.15);
+      background:rgba(14,14,25,.88); transform:rotate(45deg);
+    }
+    .link-wrap:hover .tooltip, .link-wrap:focus-within .tooltip { opacity:1; transform:translate(-50%,0); }
+    .resume .timer {
+      position:absolute; right:2px; bottom:1px; font-size:15px; line-height:1;
+      filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));
+    }
+    footer {
+      position:fixed; right:clamp(14px,2vw,26px); bottom:clamp(13px,2vw,20px); z-index:2;
+      color:#fff; font-size:12px; font-weight:400; letter-spacing:.005em;
+      text-shadow:0 1px 8px rgba(0,0,0,.65);
+    }
+    @keyframes card-in { to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes title-in { to { opacity:1; filter:blur(0); transform:translateY(0); } }
+    @keyframes fade-up { to { opacity:1; transform:translateY(0) scale(1); } }
+    @media(max-width:540px) {
+      body { overflow:auto; }
+      main { min-height:100svh; padding:20px 17px 46px; }
+      .card { padding:38px 20px 34px; border-radius:18px; }
+      .subtitle { max-width:310px; margin:14px auto 0; }
+      .links { gap:19px; margin-top:29px; }
+      .icon-link { width:44px; height:44px; }
+      .icon-link svg { width:31px; height:31px; }
+      footer { right:0; left:0; bottom:10px; text-align:center; font-size:11px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+      .card,h1,.subtitle,.link-wrap { opacity:1; filter:none; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="background.jpg">
+      <source src="yuji.mp4" type="video/mp4">
+    </video>
+  </div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <main>
+    <section class="card" aria-label="Jahaan Dhamecha portfolio">
+      <h1>Jahaan Dhamecha</h1>
+      <p class="subtitle">Computer Science &amp; Engineering <span aria-hidden="true">•</span> Philomath</p>
+      <nav class="links" aria-label="Profile links">
+        <div class="link-wrap">
+          <a class="icon-link" href="https://github.com/losts1ghts" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-magnetic>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="20"/>
+              <path class="solid" d="M15.3 35.6c0-1.7.1-3.5.1-5.2-4.3.9-5.2-1.8-5.2-1.8-.7-1.8-1.7-2.3-1.7-2.3-1.4-1 .1-1 .1-1 1.5.1 2.3 1.5 2.3 1.5 1.3 2.3 3.5 1.6 4.4 1.2.1-1 .5-1.6 1-2-3.4-.4-6.9-1.7-6.9-7.5 0-1.7.6-3 1.5-4.1-.2-.4-.7-2 .1-4.1 0 0 1.3-.4 4.2 1.6a14.7 14.7 0 0 1 7.7 0c2.9-2 4.2-1.6 4.2-1.6.8 2.1.3 3.7.1 4.1.9 1.1 1.5 2.4 1.5 4.1 0 5.8-3.5 7.1-6.9 7.5.5.4 1 1.2 1 2.5v7.1c0 .5.4.9 1 .8a20 20 0 0 0-8.5-38.2 20 20 0 0 0-7.4 38.6c.7.1 1.1-.3 1.1-.9z"/>
+            </svg>
+          </a>
+          <span class="tooltip" role="tooltip">GitHub</span>
+        </div>
+        <div class="link-wrap">
+          <a class="icon-link" href="https://www.linkedin.com/in/jahaan-dhamecha/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-magnetic>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="3" y="3" width="42" height="42" rx="5"/>
+              <circle class="solid" cx="13.4" cy="15" r="2.6"/>
+              <path d="M11 21v15M20 36V21m0 6.3c0-4.1 2.1-6.3 5.7-6.3s5.4 2.2 5.4 6.3V36"/>
+            </svg>
+          </a>
+          <span class="tooltip" role="tooltip">LinkedIn</span>
+        </div>
+        <div class="link-wrap">
+          <span class="icon-link resume" tabindex="0" aria-label="Resume — Coming Soon" data-magnetic>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M10 4h19l10 10v30H10z"/>
+              <path d="M29 4v11h10M17 23h15M17 29h15M17 35h10"/>
+            </svg>
+            <span class="timer" aria-hidden="true">⏳</span>
+          </span>
+          <span class="tooltip" role="tooltip">Resume ⏳ — Coming Soon</span>
+        </div>
+        <div class="link-wrap">
+          <a class="icon-link" href="mailto:jahaan.exe@gmail.com" aria-label="Email jahaan.exe@gmail.com" data-magnetic>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="4" y="8" width="40" height="32" rx="3"/>
+              <path d="m5 11 19 15 19-15"/>
+            </svg>
+          </a>
+          <span class="tooltip" role="tooltip">jahaan.exe@gmail.com</span>
+        </div>
+      </nav>
+    </section>
+  </main>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <footer>Designed and built by Jahaan Dhamecha</footer>
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scene = document.querySelector('.scene');
+      let pointer = {x:0,y:0}, smooth = {x:0,y:0}, frame = 0;
+      window.addEventListener('pointermove', e => {
+        pointer.x = (e.clientX / innerWidth - .5) * 30;
+        pointer.y = (e.clientY / innerHeight - .5) * 30;
+      }, {passive:true});
+      const icons = document.querySelectorAll('[data-magnetic]');
+      icons.forEach(icon => {
+        icon.addEventListener('pointermove', e => {
+          if (e.pointerType === 'touch') return;
+          const r = icon.getBoundingClientRect(), dx = e.clientX - (r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+          icon.style.setProperty('--mx', (dx*.16).toFixed(1)+'px');
+          icon.style.setProperty('--my', (dy*.16).toFixed(1)+'px');
+        });
+        icon.addEventListener('pointerleave', () => { icon.style.setProperty('--mx','0px'); icon.style.setProperty('--my','0px'); });
+        icon.addEventListener('blur', () => { icon.style.setProperty('--mx','0px'); icon.style.setProperty('--my','0px'); });
+      });
+
+      const fireCanvas = document.getElementById('fireworks'), fctx = fireCanvas.getContext('2d');
+      const petalCanvas = document.getElementById('petals'), pctx = petalCanvas.getContext('2d');
+      let w=0,h=0,dpr=1, fireworks=[], petals=[], nextAutoFirework=6+Math.random()*5;
+      const palette=['#ffd782','#ff9fc9','#d7a8ff','#8deaff'];
+      function resize() {
+        dpr=Math.min(devicePixelRatio||1,2); w=innerWidth; h=innerHeight;
+        for (const [canvas,ctx] of [[fireCanvas,fctx],[petalCanvas,pctx]]) {
+          canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+        }
+        const count=Math.max(18,Math.min(42,Math.round(w*h/33000)));
+        petals=Array.from({length:count},()=>newPetal(true));
+      }
+      function newPetal(randomY=false) {
+        return {x:Math.random()*w,y:randomY?Math.random()*h:-20-Math.random()*h*.18,
+          size:3+Math.random()*5,speed:.35+Math.random()*.75,drift:.25+Math.random()*.6,
+          phase:Math.random()*6.28,spin:(Math.random()-.5)*.035,rot:Math.random()*6.28,
+          hue:Math.random()>.82?333:Math.round(335+Math.random()*14),alpha:.22+Math.random()*.28};
+      }
+      function burst(x,y,automatic=false) {
+        const count=automatic?22+Math.floor(Math.random()*15):34;
+        const radius=automatic?40+Math.random()*35:45+Math.random()*26;
+        const color=palette[Math.floor(Math.random()*palette.length)];
+        const hue=color==='#ffd782'?42:color==='#ff9fc9'?333:color==='#d7a8ff'?270:190;
+        for(let i=0;i<count;i++){
+          const angle=Math.PI*2*i/count+(Math.random()-.5)*.07;
+          const life=.82+Math.random()*.45, velocity=radius/(life/.012)*(.9+Math.random()*.18);
+          fireworks.push({x,y,vx:Math.cos(angle)*velocity,vy:Math.sin(angle)*velocity,
+            life,max:.85+Math.random()*.65,radius,hue,color,
+            size:.7+Math.random()*1.2,drag:.982+Math.random()*.012});
+        }
+      }
+      function frameLoop() {
+        frame++;
+        const t=performance.now()/1000;
+        if(!reduceMotion) {
+          smooth.x+=(pointer.x-smooth.x)*.035; smooth.y+=(pointer.y-smooth.y)*.035;
+          const breathe=1.05+Math.sin(t*.38)*.02;
+          scene.style.setProperty('--px',(-smooth.x*.5).toFixed(2)+'px');
+          scene.style.setProperty('--py',(-smooth.y*.5).toFixed(2)+'px');
+          scene.style.setProperty('--breath',breathe.toFixed(4));
+          scene.style.setProperty('--drift',(Math.sin(t*.42)*34).toFixed(2)+'px');
+          if(t>nextAutoFirework) {
+            if(Math.random()<.78) burst(w*(.18+Math.random()*.64),h*(.13+Math.random()*.25),true);
+            nextAutoFirework=t+5+Math.random()*11;
+          }
+        }
+        fctx.clearRect(0,0,w,h);
+        fireworks=fireworks.filter(p=>p.life>0);
+        for(const p of fireworks){
+          p.x+=p.vx; p.y+=p.vy; p.vx*=p.drag; p.vy=p.vy*p.drag+.022; p.life-=.012;
+          const alpha=Math.max(0,p.life/p.max);
+          fctx.globalAlpha=alpha*.48; fctx.fillStyle=p.color;
+          fctx.beginPath(); fctx.arc(p.x,p.y,p.size,0,Math.PI*2); fctx.fill();
+          fctx.globalAlpha=alpha*.09; fctx.beginPath(); fctx.arc(p.x,p.y,p.size*3.5,0,Math.PI*2); fctx.fill();
+        }
+        fctx.globalAlpha=1;
+        pctx.clearRect(0,0,w,h);
+        if(!reduceMotion) for(const p of petals) {
+          p.phase+=.012; p.rot+=p.spin; p.x+=Math.sin(p.phase)*p.drift+.16; p.y+=p.speed;
+          if(p.y>h+20){Object.assign(p,newPetal());}
+          if(p.x>w+20)p.x=-15;
+          pctx.save(); pctx.translate(p.x,p.y); pctx.rotate(p.rot);
+          pctx.globalAlpha=p.alpha; pctx.fillStyle='hsl('+p.hue+' 78% 82%)';
+          pctx.beginPath(); pctx.moveTo(0,-p.size); pctx.bezierCurveTo(p.size*.85,-p.size*.55,p.size*.8,p.size*.6,0,p.size);
+          pctx.bezierCurveTo(-p.size*.85,p.size*.6,-p.size*.8,-p.size*.55,0,-p.size); pctx.fill();
+          pctx.globalAlpha=p.alpha*.45; pctx.strokeStyle='rgba(255,255,255,.55)'; pctx.lineWidth=.45;
+          pctx.beginPath(); pctx.moveTo(0,-p.size*.65); pctx.lineTo(0,p.size*.65); pctx.stroke(); pctx.restore();
+        }
+        requestAnimationFrame(frameLoop);
+      }
+      window.addEventListener('resize',resize,{passive:true});
+      window.addEventListener('pointerdown',e=>{
+        if(e.target.closest('a') || e.target.closest('.resume')) return;
+        burst(e.clientX,e.clientY,false);
+      });
+      resize();
+      if(reduceMotion) { scene.style.setProperty('--breath','1.05'); }
+      requestAnimationFrame(frameLoop);
+    })();
+  </script>
+</body>
+</html>
+

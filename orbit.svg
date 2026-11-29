@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Jahaan Dhamecha orbital mark</title>
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <ellipse cx="48" cy="48" rx="16" ry="38" stroke="#47d7aa"/>
+    <ellipse cx="48" cy="48" rx="16" ry="38" stroke="#71c8ff" transform="rotate(60 48 48)"/>
+    <ellipse cx="48" cy="48" rx="16" ry="38" stroke="#ff88b7" transform="rotate(120 48 48)"/>
+  </g>
+  <circle cx="48" cy="48" r="7" fill="#ffe098"/>
+</svg>
