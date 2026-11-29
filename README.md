@@ -21,11 +21,6 @@
   </table>
 </div>
 
-> After deploying, replace `https://your-project.vercel.app` above with your actual Vercel URL.
-
-## Portfolio
-
-A minimal, single-page portfolio with a looping train-window video, a soft glass panel, gentle petals, and occasional fireworks. It is plain HTML, CSS, and JavaScript—there is no build step.
 
 ### Files
 
