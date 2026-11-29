@@ -20,7 +20,3 @@
     </tr>
   </table>
 </div>
-
-If you want the README to appear at the top of your **GitHub profile** too, create a separate public repository whose name exactly matches your GitHub username and put this `README.md` in its root. GitHub's [profile README guide](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) explains the requirement.
-
-Vercel's [static site build guide](https://vercel.com/docs/builds/configure-a-build) and [Git deployment guide](https://vercel.com/docs/git) have the current dashboard details.
