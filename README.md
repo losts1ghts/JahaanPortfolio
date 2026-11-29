@@ -1,8 +1,9 @@
+
 <div align="center">
   <table width="100%">
     <tr>
       <td align="center" valign="middle" width="200" height="230">
-        <img src="cool-removebg-preview.png" width="150" alt="Jahaan's silver star logo">
+        <img width="500" height="500" alt="cool-removebg-preview" src="https://github.com/user-attachments/assets/28e3a60e-264a-4d64-83a3-e8e45bb8ce63" />
       </td>
       <td align="left" valign="middle">
         <h1>That's me</h1>
