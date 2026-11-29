@@ -4,8 +4,8 @@
       <td align="center" height="220">
         <table>
           <tr>
-            <img width="500" height="500" alt="cool-removebg-preview" src="https://github.com/user-attachments/assets/28e3a60e-264a-4d64-83a3-e8e45bb8ce63" />
-            <td width="20"></td>
+           <a href="YOUR_VERCEL_URL"><img alt="cool-removebg-preview" src="https://github.com/user-attachments/assets/b86964ea-cfaf-4119-b30e-a41f1d7da96c" />></a>
+
             <td>
               <h1>Jahaan Dhamecha</h1>
               <p>Computer Science &amp; Engineering · Philomath</p>
