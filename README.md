@@ -4,7 +4,7 @@
       <td align="center" height="220">
         <table>
           <tr>
-            <td><img src="./orbit.svg" width="72" alt="Jahaan Dhamecha orbital mark"></td>
+            <img width="500" height="500" alt="cool-removebg-preview" src="https://github.com/user-attachments/assets/28e3a60e-264a-4d64-83a3-e8e45bb8ce63" />
             <td width="20"></td>
             <td>
               <h1>Jahaan Dhamecha</h1>
